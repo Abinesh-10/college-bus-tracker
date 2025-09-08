@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Bus Tracking System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo-section">
+                    <div class="logo-icon">🚌</div>
+                    <h1 class="app-title">Bus Tracking System</h1>
+                    <span class="live-badge">LIVE GPS</span>
+                </div>
+                <p class="app-subtitle">Smart Campus Transportation</p>
+            </div>
+            
+            <form id="loginForm" class="auth-form">
+                <h2 class="form-title">Welcome Back</h2>
+                
+                <div class="form-group">
+                    <label class="form-label" for="role">Select Role</label>
+                    <select id="role" name="role" class="form-input" required>
+                        <option value="">Choose your role</option>
+                        <option value="student">Student</option>
+                        <option value="staff">Staff</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-input" required placeholder="Enter username">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" required placeholder="Enter password">
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+                
+                <div class="demo-credentials">
+                    <h4>Demo Credentials</h4>
+                    <p><strong>Student:</strong> 24CS001 / student123</p>
+                    <p><strong>Staff:</strong> staff001 / staff123</p>
+                    <p><strong>Admin:</strong> admin001 / admin123</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app">
+        <!-- Header -->
+        <div class="app-header">
+            <div class="app-title-section">
+                <h1 class="app-title">Bus Tracking System</h1>
+                <span class="live-badge">LIVE GPS</span>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search routes, buses, students...">
+            </div>
+            
+            <div class="header-actions">
+                <button class="notification-btn">
+                    🔔
+                    <span class="notification-badge">2</span>
+                </button>
+                
+                <div class="user-menu">
+                    <div class="user-avatar">SK</div>
+                    <div class="user-info">
+                        <div class="user-name">Santhosh Kumar</div>
+                        <div class="user-role">admin</div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" data-logout>Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <span>🚌</span>
+                    Navigation
+                </div>
+                <div class="sidebar-subtitle">Smart Transportation</div>
+            </div>
+            
+            <div class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link active" data-section="dashboard">
+                            <span class="nav-icon">📊</span>
+                            Live Dashboard
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link" data-section="gps-tracking">
+                            <span class="nav-icon">🗺️</span>
+                            GPS Tracking
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link" data-section="notifications">
+                            <span class="nav-icon">🔔</span>
+                            Notifications
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link" data-section="user-management">
+                            <span class="nav-icon">👥</span>
+                            User Management
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link" data-section="fleet-management">
+                            <span class="nav-icon">🚐</span>
+                            Fleet Management
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link" data-section="all-requests">
+                            <span class="nav-icon">📋</span>
+                            All Requests
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" class="nav-link" data-section="announcements">
+                            <span class="nav-icon">📢</span>
+                            Announcements
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Dynamic content will be loaded here -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
